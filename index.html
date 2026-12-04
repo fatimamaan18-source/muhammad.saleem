@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff1f5">
+<title>A Little Surprise for You 💗</title>
+<style>
+  :root {
+    --pink:#f7b8ca; --rose:#e985a5; --lav:#d9c9f7; --ink:#684d62;
+    --cream:#fffaf8; --muted:#987f91; --shadow:0 18px 55px rgba(150,92,126,.14);
+  }
+  * { box-sizing:border-box }
+  body {
+    margin:0; min-height:100vh; color:var(--ink);
+    font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+    background:
+      radial-gradient(circle at 12% 15%, #ffe0eb 0, transparent 27%),
+      radial-gradient(circle at 88% 82%, #e9e0ff 0, transparent 30%),
+      linear-gradient(135deg,#fff8f8,#fff1f5 48%,#f6f0ff);
+    overflow-x:hidden;
+  }
+  .sparkles { position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:0 }
+  .float { position:absolute; opacity:.55; animation: drift 9s ease-in-out infinite; font-size:clamp(16px,2vw,25px) }
+  .float:nth-child(1){left:8%;top:14%}.float:nth-child(2){left:88%;top:19%;animation-delay:1s}
+  .float:nth-child(3){left:15%;top:78%;animation-delay:2s}.float:nth-child(4){left:83%;top:76%;animation-delay:3s}
+  .float:nth-child(5){left:48%;top:7%;animation-delay:1.5s}.float:nth-child(6){left:70%;top:91%;animation-delay:2.5s}
+  @keyframes drift { 0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-18px) rotate(10deg)} }
+  main { position:relative; z-index:1; min-height:100vh; display:grid; place-items:center; padding:28px 16px }
+  .shell { width:min(720px,100%); }
+  .topline { display:flex; justify-content:space-between; align-items:center; margin:0 auto 18px; max-width:620px; color:#a17f96; font-size:12px; letter-spacing:.13em; text-transform:uppercase }
+  .progress { display:flex; gap:7px; align-items:center }
+  .dot { width:8px;height:8px;border-radius:50%;background:#eadbe6;transition:.3s }
+  .dot.active { background:var(--rose); box-shadow:0 0 0 4px #fbe1e9 }
+  .screen {
+    display:none; background:rgba(255,255,255,.82); border:1px solid rgba(255,255,255,.95);
+    border-radius:30px; padding:clamp(26px,6vw,58px); text-align:center; box-shadow:var(--shadow);
+    backdrop-filter: blur(12px); animation:appear .55s ease both;
+  }
+  .screen.active { display:block }
+  @keyframes appear { from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)} }
+  .eyebrow { color:#c17f9c; text-transform:uppercase; letter-spacing:.2em; font-size:11px; font-weight:700 }
+  h1 { font-family: Georgia,serif; font-size:clamp(34px,7vw,58px); line-height:1.08; font-weight:500; margin:15px 0; color:#76546d }
+  h2 { font-family:Georgia,serif; font-size:clamp(27px,5vw,39px); font-weight:500; margin:12px 0 14px }
+  p { line-height:1.75; color:#8b7184; font-size:15px }
+  .hero-art { font-size:clamp(65px,12vw,100px); margin:18px 0 8px; filter:drop-shadow(0 8px 12px #edc4d4) }
+  .subtitle { max-width:440px; margin:0 auto 25px }
+  button {
+    border:0; cursor:pointer; border-radius:999px; padding:14px 24px; margin:8px 4px;
+    background:linear-gradient(110deg,#e98eac,#c5a8ec); color:white; font-weight:700;
+    font-size:14px; letter-spacing:.02em; box-shadow:0 9px 20px rgba(203,132,168,.23);
+    transition:transform .2s, box-shadow .2s;
+  }
+  button:hover { transform:translateY(-2px); box-shadow:0 12px 24px rgba(203,132,168,.3) }
+  button.secondary { background:#fff0f5;color:#a66e8a;box-shadow:none;border:1px solid #f5dce7 }
+  .envelope-wrap { margin:25px auto 12px; width:min(250px,75vw); cursor:pointer; }
+  .envelope { position:relative; height:155px; background:#f5bfd0; border-radius:12px; box-shadow:0 13px 28px #e9cbd8; overflow:visible; transition:.5s }
+  .envelope:before { content:""; position:absolute; inset:0; background:linear-gradient(145deg,transparent 49%,#e99ab5 50%) left/50% 100% no-repeat,linear-gradient(215deg,transparent 49%,#edabc0 50%) right/50% 100% no-repeat; border-radius:12px; z-index:2 }
+  .flap { position:absolute; top:0; left:0; width:100%; height:100%; background:#f9d4df; clip-path:polygon(0 0,100% 0,50% 58%); transform-origin:top; transition:transform .65s; z-index:3 }
+  .seal { position:absolute; z-index:4; left:50%;top:52%;transform:translate(-50%,-50%);font-size:28px;transition:.3s }
+  .envelope.open .flap { transform:rotateX(180deg); }
+  .envelope.open .seal { opacity:0; transform:translate(-50%,-50%) scale(.4) }
+  .letter { display:none; background:#fffafc; border:1px solid #f3dce6; border-radius:18px; padding:22px; margin:20px auto; max-width:490px; text-align:left; box-shadow:0 8px 24px rgba(180,120,150,.08) }
+  .letter.show { display:block; animation:appear .6s ease both }
+  .letter p { color:#80677a; white-space:pre-line }
+  .letter .sign { text-align:right;color:#b87996;font-family:Georgia,serif;font-style:italic }
+  .cards { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:25px 0 }
+  .wish-card { min-height:115px; background:linear-gradient(145deg,#fff5f8,#f6f0ff); border:1px solid #f3e2ed; border-radius:18px; padding:17px 12px; cursor:pointer; transition:.25s; display:grid;place-items:center }
+  .wish-card:hover { transform:translateY(-3px); }
+  .wish-card .front { font-size:26px }
+  .wish-card .hint { font-size:12px;color:#a17f96;margin-top:7px }
+  .wish-card .back { display:none;font-size:13px;line-height:1.5;color:#80677a }
+  .wish-card.revealed .front,.wish-card.revealed .hint { display:none }
+  .wish-card.revealed .back { display:block;animation:appear .3s ease }
+  .final-note { background:linear-gradient(135deg,#fff0f5,#f3edff);border-radius:20px;padding:23px;margin:18px 0 }
+  .final-note p { font-family:Georgia,serif;font-size:19px;color:#79566e;line-height:1.55 }
+  .tiny { font-size:11px;color:#b59aaa;margin-top:25px }
+  @media(max-width:480px){.cards{grid-template-columns:1fr 1fr}.screen{border-radius:24px}.topline{font-size:10px}}
+</style>
+</head>
+<body>
+<div class="sparkles" aria-hidden="true">
+  <span class="float">♡</span><span class="float">✿</span><span class="float">✨</span>
+  <span class="float">♡</span><span class="float">✧</span><span class="float">🌷</span>
+</div>
+<main>
+<div class="shell">
+  <div class="topline">
+    <span>A tiny bundle of good wishes</span>
+    <div class="progress" aria-label="Progress">
+      <span class="dot active"></span><span class="dot"></span><span class="dot"></span>
+      <span id="stepText">1 / 3</span>
+    </div>
+  </div>
+
+  <section class="screen active" id="screen1">
+    <div class="eyebrow">A little something for you</div>
+    <div class="hero-art">💌</div>
+    <h1>Hey DEWAAN SALEEM!</h1>
+    <p class="subtitle">I have a little surprise for you. It's small, it's sweet, and it comes with a whole lot of good wishes. Ready?</p>
+    <button onclick="goTo(2)">I'm curious! 💗</button>
+    <div class="tiny">Made with a little extra love ♡</div>
+  </section>
+
+  <section class="screen" id="screen2">
+    <div class="eyebrow">Stage two · A little letter</div>
+    <h2>For you, from me 💗</h2>
+    <p>Tap the envelope to open your letter.</p>
+    <div class="envelope-wrap" onclick="openLetter()" role="button" tabindex="0" aria-label="Open the envelope">
+      <div class="envelope" id="envelope"><div class="flap"></div><div class="seal">♡</div></div>
+    </div>
+    <div class="letter" id="letter">
+      <p>Dear DEWAAN,
+
+I hope you know that you're cared for and that I'm wishing you a smooth, speedy recovery. Take your time, get plenty of rest, and don't forget that brighter, easier days are ahead.
+
+Consider this your little reminder to take it easy and let people care about you for a change. Sending lots of good energy your way. 💗</p>
+      <p class="sign">— Your friend ♡</p>
+    </div>
+    <button id="nextButton" onclick="goTo(3)" style="display:none">There's more for you... ✨</button>
+  </section>
+
+  <section class="screen" id="screen3">
+    <div class="eyebrow">Stage three · Your happiness corner</div>
+    <h2>A few little reminders 🌷</h2>
+    <p>Tap each card to reveal a tiny dose of positivity.</p>
+    <div class="cards">
+      <div class="wish-card" onclick="this.classList.toggle('revealed')"><div><div class="front">☀️</div><div class="hint">A reminder</div></div><div class="back">One slow day at a time. You don't have to rush getting better.</div></div>
+      <div class="wish-card" onclick="this.classList.toggle('revealed')"><div><div class="front">🧸</div><div class="hint">A tiny wish</div></div><div class="back">May your days get lighter, your rest get longer, and your smile return soon.</div></div>
+      <div class="wish-card" onclick="this.classList.toggle('revealed')"><div><div class="front">🌈</div><div class="hint">A prediction</div></div><div class="back">A better day is on its way. And then another. And another.</div></div>
+      <div class="wish-card" onclick="this.classList.toggle('revealed')"><div><div class="front">💌</div><div class="hint">A fact</div></div><div class="back">You are appreciated more than you probably realise. Remember that.</div></div>
+      <div class="wish-card" onclick="this.classList.toggle('revealed')"><div><div class="front">🍓</div><div class="hint">A prescription</div></div><div class="back">Rest, snacks, comfort, and absolutely no unnecessary stress.</div></div>
+      <div class="wish-card" onclick="this.classList.toggle('revealed')"><div><div class="front">✨</div><div class="hint">A little magic</div></div><div class="back">Sending you a pocketful of sunshine and a million invisible hugs.</div></div>
+    </div>
+    <div class="final-note">
+      <div style="font-size:30px">🫂💗</div>
+      <p>I feel like i am the cause of your headache rn 😔<br>Get well soon! The world is a little less colourful without your energy.</p>
+    </div>
+    <button class="secondary" onclick="restart()">Start again ↻</button>
+    <div class="tiny">P.S. This little corner is always yours.</div>
+  </section>
+</div>
+</main>
+<script>
+  let current = 1;
+  function goTo(n) {
+    document.getElementById('screen' + current).classList.remove('active');
+    current = n;
+    document.getElementById('screen' + current).classList.add('active');
+    document.querySelectorAll('.dot').forEach((dot,i)=>dot.classList.toggle('active',i < current));
+    document.getElementById('stepText').textContent = current + ' / 3';
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  function openLetter() {
+    document.getElementById('envelope').classList.add('open');
+    document.getElementById('letter').classList.add('show');
+    document.getElementById('nextButton').style.display = 'inline-block';
+  }
+  function restart() {
+    document.getElementById('envelope').classList.remove('open');
+    document.getElementById('letter').classList.remove('show');
+    document.getElementById('nextButton').style.display = 'none';
+    document.querySelectorAll('.wish-card').forEach(card=>card.classList.remove('revealed'));
+    goTo(1);
+  }
+  document.querySelector('.envelope-wrap').addEventListener('keydown', e => {
+    if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLetter(); }
+  });
+</script>
+</body>
+</html>
